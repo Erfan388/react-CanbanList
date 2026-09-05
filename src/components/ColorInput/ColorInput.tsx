@@ -39,7 +39,6 @@ export default function ColorInput({
         onChange?.(color);
     }
 
-    console.log("current value:", value);
 
     return <div className={clsx(styles['color-input'], !!error && styles.error, className)}>
         <label htmlFor={id}>{label}</label>

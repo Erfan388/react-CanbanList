@@ -1,5 +1,5 @@
 .sidebar-item {
-    background-color: transparent;
+    background-color: var(--color-surface-2);
     color: var(--color-main);
 
     display: flex;
@@ -37,8 +37,9 @@
     }
 
     &.active {
-        background-color: var(--color-blue-0);
-        color: var(--color-main);
+        background-color: var(--color-main);
+        color: white;
+
     }
 
     &.Collapsed {

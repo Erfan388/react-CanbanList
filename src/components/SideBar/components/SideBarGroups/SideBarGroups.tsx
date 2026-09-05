@@ -17,12 +17,12 @@ type SideBarGroup = {
     items: ComponentProps<typeof SideBarItem>[];
 }
 export default function SideBarGroups(): ReactNode {
+    const boards = useKanbanStore((state) => state.boards);
     const isCollapsed = useSideBarStore(state => state.isCollapsed);
-
-    const theme = useThemeStore(state => state.theme);
     const toggleTheme = useThemeStore(state => state.toggleTheme);
 
-    const boards = useKanbanStore(state => state.boards);
+    const theme = useThemeStore(state => state.theme);
+
 
 
     const groups: SideBarGroup[] = [
@@ -63,7 +63,7 @@ export default function SideBarGroups(): ReactNode {
                 href: `/board/${board.id}`,
                 title: board.title,
                 color: board.color,
-                icon: <Initials title={board.title} color={board.color}/>
+                icon: <Initials title={board.title} color={board.color} className={styles.logo}/>
             }))
         }
     ]

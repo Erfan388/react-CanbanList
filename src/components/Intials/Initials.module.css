@@ -1,5 +1,5 @@
 .initials {
-    background-color: var(--color-blue-0);
+    background-color: transparent;
     color: var(--color-main);
 
     display: grid;
@@ -12,5 +12,9 @@
 
     .text{
         font-size: 1.2rem;
+    }
+
+    .collapsed{
+        color: white;
     }
 }

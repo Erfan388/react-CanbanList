@@ -28,7 +28,7 @@
                 margin-block-end: 0.5rem;
 
                 .title {
-                    color: black;
+                    color: var(--color-title);
 
                     font-size: 20px;
                     font-weight: 700;
@@ -38,9 +38,6 @@
                     &:hover {
                         color: var(--color-main);
                     }
-                }
-
-                a {
                 }
             }
 

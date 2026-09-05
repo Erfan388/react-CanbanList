@@ -11,7 +11,8 @@ export type BoardSlice = {
 }
 
 
-export const createBoardsSlice: kanbanStateCreator<BoardSlice> = (set) => ({
+export const createBoardsSlice: kanbanStateCreator<BoardSlice> = (set) =>
+    ({
     boards: boardsData,
 
     createBoard: (board) => set((state) => {

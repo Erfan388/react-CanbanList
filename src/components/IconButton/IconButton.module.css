@@ -1,6 +1,6 @@
 .icon-button {
   background-color: transparent;
-  color: var(--color-gray-8);
+  color: var(--color-title);
 
   display: inline-flex;
   align-items: center;

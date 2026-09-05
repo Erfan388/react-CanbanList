@@ -8,7 +8,7 @@ import {useKanbanStore} from "@/stores/kanban-store/kanban-store.ts";
 
 
 export default function HomePage(): ReactNode {
-    const boards = useKanbanStore(state => state.boards);
+    const boards = useKanbanStore((state) => state.boards);
 
     const modalRef = useRef<HTMLDialogElement>(null);
 

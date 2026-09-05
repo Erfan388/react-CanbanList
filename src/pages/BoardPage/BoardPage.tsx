@@ -8,12 +8,12 @@ import UndefindPage from "@/pages/UndefindPage/UndefindPage.tsx";
 import {useKanbanStore} from "@/stores/kanban-store/kanban-store.ts";
 
 export default function BoardPage(): ReactNode {
-    const {id} = useParams();
+    const {boardId} = useParams();
 
     const boards = useKanbanStore(state => state.boards);
 
 
-    const board = boards.find((board) => board.id === id);
+    const board = boards.find((board) => board.id === boardId);
 
     if (!board) return <UndefindPage/>;
 

@@ -17,9 +17,10 @@
         position: relative;
 
         .logo {
-            color: inherit;
 
             display: block;
+
+            color: var(--color-title);
 
             padding-inline: var(--item-padding-inline);
 

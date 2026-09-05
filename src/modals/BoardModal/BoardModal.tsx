@@ -39,7 +39,7 @@ export default function BoardModal({modalRef, boardId, defaultValues}: Props): R
     const handleFormSubmit = (values : Values): void => {
         if (boardId !== undefined) {
             editBoard(boardId, values)
-            toast.success("boardedited  successfully.!");
+            toast.success("board edited  successfully.!");
         } else {
             createBoard(values)
             toast.success("board created successfully.!");

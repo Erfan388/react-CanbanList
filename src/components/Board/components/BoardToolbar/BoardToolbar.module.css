@@ -13,5 +13,7 @@
     .title {
         font-size: var(--fz-400);
         font-weight: 700;
+
+        color: var(--color-title);
     }
 }
