@@ -1,10 +1,9 @@
 .group {
-
     display: grid;
-    gap: .5rem;
+    gap: 0.5rem;
 
     .title {
-        color: var(--color-gray-5);
+        color: var(--color-text-secondary);
 
         padding-inline: var(--item-padding-inline);
 
@@ -15,27 +14,14 @@
 
     > ul {
         display: grid;
-        gap: .5rem;
+        gap: 0.5rem;
     }
 
     &.collapsed {
         justify-items: center;
 
-        inline-size: 4rem;
-
         > ul {
             justify-items: center;
         }
-
-        .logo{
-            color: white;
-
-            text-transform: lowercase;
-        }
-
-    }
-
-    .spTitle{
-        font-size: 1rem;
     }
 }

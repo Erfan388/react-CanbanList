@@ -59,7 +59,7 @@ export default function DndProvider({children}: Props): ReactNode {
             moveItem(boardId,
                 event.active.data.current!.listIndex,
                 event.active.data.current!.itemIndex,
-                event.over.data.current!.itemtIndex,);
+                event.over.data.current!.itemIndex,);
         }
     };
 

@@ -17,7 +17,7 @@ export default function SideBar(): ReactNode {
 
 
     return (
-        <aside className={clsx(styles.sideBar, isCollapsed && styles.collapsed)}>
+        <aside className={clsx(styles.sidebar, isCollapsed && styles.collapsed)}>
             <div className={styles.header}>
                 <Link to="/" className={styles.logo}>
                     <Logo/>

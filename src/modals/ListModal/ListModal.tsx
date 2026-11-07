@@ -21,13 +21,16 @@ type Props = Pick<ComponentProps<typeof FormModal>, "modalRef"> & {
 };
 
 export default function ListModal({modalRef, listIndex, defaultValues}: Props): ReactNode {
-    const createList =useKanbanStore((state) => state.createList)
-    const editList =useKanbanStore((state) => state.editList)
-    const removeList =useKanbanStore((state) => state.removeList)
+    const createList = useKanbanStore((state) => state.createList)
+    const editList = useKanbanStore((state) => state.editList)
+    const removeList = useKanbanStore((state) => state.removeList)
 
-const {boardId} = useParams()
+    const {boardId} = useParams()
 
-    const { register, reset, handleSubmit, formState: { errors } } = useForm({defaultValues , resolver : zodResolver(ListSchema)});
+    const {register, reset, handleSubmit, formState: {errors}} = useForm({
+        defaultValues,
+        resolver: zodResolver(ListSchema)
+    });
 
 
     const handleFormSubmit = (values: Values): void => {
@@ -55,10 +58,11 @@ const {boardId} = useParams()
 
     return (
 // @ts-ignore
-        <FormModal onClose={()=> reset()} modalRef={modalRef} heading={listIndex !== undefined ? "Edit this List" : "create a new list"}
-                   onSubmit={handleSubmit (handleFormSubmit)}
+        <FormModal onClose={() => reset()} modalRef={modalRef}
+                   heading={listIndex !== undefined ? "Edit this List" : "create a new list"}
+                   onSubmit={handleSubmit(handleFormSubmit)}
                    onRemove={listIndex !== undefined && handleRemoveButtonClick}>
-            <TextInput {...register('title')}  label="Title" type="text" error={errors.title?.message}/>
+            <TextInput {...register('title')} label="Title" type="text" error={errors.title?.message}/>
         </FormModal>
     );
 }

@@ -4,7 +4,7 @@ import type {ListItemType} from "@/types/list-item.ts";
 import {arrayMove} from "@dnd-kit/sortable";
 
 export type ItemsSlice = {
-    createItem: (boardId: string | undefined, listIndex: number, item: Omit<ListItemType, 'id' | "items">) => void;
+    createItem: (boardId: string | undefined, listIndex: number, item: Omit<ListItemType, 'id'>) => void;
     editItem: (boardId: string | undefined, listIndex: number, itemIndex: number, item: Partial<ListItemType >) => void;
     removeItem: (boardId: string | undefined, listIndex: number, itemIndex: number,) => void;
     moveItem: (boardId: string | undefined, activeListIndex: number, activeItemIndex: number, overItemIndex: number) => void;

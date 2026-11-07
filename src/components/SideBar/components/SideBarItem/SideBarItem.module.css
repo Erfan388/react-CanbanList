@@ -1,5 +1,5 @@
 .sidebar-item {
-    background-color: var(--color-surface-2);
+    background-color: transparent;
     color: var(--color-main);
 
     display: flex;
@@ -8,10 +8,10 @@
 
     inline-size: 100%;
 
-    padding: .5rem var(--item-padding-inline);
+    padding: 0.5rem var(--item-padding-inline);
 
     border: none;
-    border-radius: var(--border-radius-1);
+    border-radius: var(--border-radius-2);
 
     text-align: start;
     text-decoration: none;
@@ -21,7 +21,7 @@
     .icon {
         display: contents;
 
-        font-size: 1.5rem;
+        font-size: 1.5em;
     }
 
     .title {
@@ -31,18 +31,13 @@
         text-box-trim: trim-both;
     }
 
-    &:hover {
-        background-color: var(--color-blue-0);
+    &:hover,
+    &.active {
+        background-color: var(--color-fade);
         color: var(--color-main);
     }
 
-    &.active {
-        background-color: var(--color-main);
-        color: white;
-
-    }
-
-    &.Collapsed {
+    &.collapsed {
         .title {
             display: none;
         }

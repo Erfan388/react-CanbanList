@@ -7,7 +7,7 @@ export type BoardSlice = {
     boards: BoardType[];
     createBoard: (board: Omit<BoardType, 'id' | "lists">) => void;
     editBoard: (boardId: string | undefined, board: Partial<BoardType>) => void;
-    removeBoard: (boardId: string | undefined,) => void;
+    removeBoard: (boardId: string | undefined) => void;
 }
 
 
