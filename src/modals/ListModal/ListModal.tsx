@@ -1,5 +1,4 @@
 import {
-    type ComponentProps,
     type ReactNode,
 } from "react";
 
@@ -12,18 +11,21 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import {z} from "zod";
 import {useKanbanStore} from "@/stores/kanban-store/kanban-store.ts";
 import {useParams} from "react-router";
+import {useModalStore} from "@/stores/modal-store.ts";
 
 type Values = z.infer<typeof ListSchema>;
 
-type Props = Pick<ComponentProps<typeof FormModal>, "modalRef"> & {
+type Props = {
     listIndex?: number;
     defaultValues?: Values;
 };
 
-export default function ListModal({modalRef, listIndex, defaultValues}: Props): ReactNode {
+export default function ListModal({ listIndex, defaultValues}: Props): ReactNode {
     const createList = useKanbanStore((state) => state.createList)
     const editList = useKanbanStore((state) => state.editList)
     const removeList = useKanbanStore((state) => state.removeList)
+
+    const closeModal = useModalStore((state) => state.closeModal)
 
     const {boardId} = useParams()
 
@@ -44,7 +46,7 @@ export default function ListModal({modalRef, listIndex, defaultValues}: Props): 
             toast.success("list created successfully.!");
         }
 
-        modalRef.current?.close();
+        closeModal();
     };
 
     const handleRemoveButtonClick = (): void => {
@@ -53,12 +55,12 @@ export default function ListModal({modalRef, listIndex, defaultValues}: Props): 
         removeList(boardId, listIndex);
         toast.success("list removed successfully.!");
 
-        modalRef.current?.close();
+        closeModal();
     }
 
     return (
 // @ts-ignore
-        <FormModal onClose={() => reset()} modalRef={modalRef}
+        <FormModal onClose={() => reset()}
                    heading={listIndex !== undefined ? "Edit this List" : "create a new list"}
                    onSubmit={handleSubmit(handleFormSubmit)}
                    onRemove={listIndex !== undefined && handleRemoveButtonClick}>

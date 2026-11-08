@@ -1,19 +1,18 @@
-import {type ComponentProps, type ReactNode, type RefObject, type PointerEvent} from "react";
+import {type ComponentProps, type ReactNode, type PointerEvent, useRef, useLayoutEffect} from "react";
 
 import styles from './Modal.module.css';
 import IconButton from "@/components/IconButton/IconButton.tsx";
 import CloseLineIcon from '@iconify-react/mingcute/close-line';
 import clsx from "clsx";
+import {useModalStore} from "@/stores/modal-store.ts";
 
 type Props = ComponentProps<"dialog"> & {
-    ref: RefObject<HTMLDialogElement | null>;
     ContentClassName?: string;
     heading: string;
 };
 
 
 export default function Modal({
-                                  ref,
                                   className,
                                   ContentClassName,
                                   onPointerDown,
@@ -22,16 +21,24 @@ export default function Modal({
                                   ...otherProps
                               }: Props): ReactNode {
 
+    const closeModal = useModalStore(state => state.closeModal);
+
+    const ref = useRef<HTMLDialogElement>(null);
+
+    useLayoutEffect(() => {
+        ref.current?.showModal();
+    }, [])
+
     const handleDialogClick = (event: PointerEvent<HTMLDialogElement>): void => {
         if (event.target === event.currentTarget) {
-            ref.current?.close();
+            closeModal();
         } else {
             onPointerDown?.(event);
         }
     };
 
     const handleCloseClick = () => {
-        ref.current?.close();
+        closeModal();
     };
 
     return (

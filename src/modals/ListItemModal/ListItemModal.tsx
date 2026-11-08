@@ -1,5 +1,4 @@
 import {
-    type ComponentProps,
     type ReactNode,
 } from "react";
 
@@ -13,25 +12,27 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import {z} from "zod";
 import {useKanbanStore} from "@/stores/kanban-store/kanban-store.ts";
 import {useParams} from "react-router";
+import {useModalStore} from "@/stores/modal-store.ts";
 
-type Values = z.infer<typeof  ListItemSchema>;
+type Values = z.infer<typeof ListItemSchema>;
 
 
-type Props = Pick<ComponentProps<typeof FormModal>, "modalRef"> & {
+type Props = {
     listIndex: number;
     itemIndex?: number;
     defaultValues?: Values;
 };
 
-export default function ListItemModal({modalRef, listIndex, itemIndex, defaultValues}: Props): ReactNode {
-    const createItemList =useKanbanStore((state) => state.createItem)
-    const editItemList =useKanbanStore((state) => state.editItem)
-    const removeItemList =useKanbanStore((state) => state.removeItem)
+export default function ListItemModal({listIndex, itemIndex, defaultValues}: Props): ReactNode {
+    const createItemList = useKanbanStore((state) => state.createItem)
+    const editItemList = useKanbanStore((state) => state.editItem)
+    const removeItemList = useKanbanStore((state) => state.removeItem)
 
     const {boardId} = useParams()
 
+    const closeModal = useModalStore(state => state.closeModal)
 
-    const {register, reset,handleSubmit, formState: {errors}} = useForm({
+    const {register, reset, handleSubmit, formState: {errors}} = useForm({
         defaultValues,
         resolver: zodResolver(ListItemSchema)
     });
@@ -48,7 +49,8 @@ export default function ListItemModal({modalRef, listIndex, itemIndex, defaultVa
             toast.success("Item created successfully.!");
         }
 
-        modalRef.current?.close();
+        closeModal();
+
     };
 
     const handleRemoveItemButtonClick = (): void => {
@@ -57,12 +59,13 @@ export default function ListItemModal({modalRef, listIndex, itemIndex, defaultVa
         removeItemList(boardId, listIndex, itemIndex);
         toast.success("item removed successfully.!");
 
-        modalRef.current?.close();
+        closeModal();
+
     }
 
     return (
 // @ts-ignore
-        <FormModal onClose={()=> reset()} modalRef={modalRef} heading={
+        <FormModal onClose={() => reset()} heading={
             itemIndex === undefined ? "Create a new Item" : "Edit existing Item"
         }
                    onSubmit={handleSubmit(handleFormSubmit)}

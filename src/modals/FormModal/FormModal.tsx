@@ -7,12 +7,9 @@ import styles from "./FormModal.module.css";
 import Modal from "@/modals/Modal/Modal.tsx";
 import Button from "@/components/Button/Button.tsx";
 import clsx from "clsx";
+import {useModalStore} from "@/stores/modal-store.ts";
 
-type ModalProps = {
-    modalRef: ComponentProps<typeof Modal>['ref'];
-    heading: ComponentProps<typeof Modal>['heading'];
-    onClose: ComponentProps<typeof Modal>['onClose'];
-}
+type ModalProps = Pick<ComponentProps<typeof Modal>, "heading" | "onClose">
 
 type FormProps = ComponentProps<"form"> & {
     onRemove?: false | (() => void);
@@ -22,7 +19,6 @@ type FormProps = ComponentProps<"form"> & {
 type Props = ModalProps & FormProps;
 
 export default function FormModal({
-                                      modalRef,
                                       heading,
                                       onRemove,
                                       onClose,
@@ -30,13 +26,15 @@ export default function FormModal({
                                       ...otherProps
                                   }: Props): ReactNode {
 
+    const closeModal = useModalStore(state => state.closeModal);
 
     const handleCancelButtonClick = () => {
-        modalRef.current?.close();
+        closeModal();
     }
 
+
     return (
-        <Modal ref={modalRef} ContentClassName={clsx(styles["form-modal"])}
+        <Modal ContentClassName={clsx(styles["form-modal"])}
                heading={heading} onClose={onClose}>
             <form {...otherProps} >
                 {children}

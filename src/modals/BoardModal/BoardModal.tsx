@@ -1,5 +1,4 @@
 import {
-    type ComponentProps,
     type ReactNode,
 } from "react";
 
@@ -17,15 +16,16 @@ import {useNavigate} from "react-router";
 import {Controller, useForm} from "react-hook-form";
 import {z} from "zod";
 import {useKanbanStore} from "@/stores/kanban-store/kanban-store.ts";
+import {useModalStore} from "@/stores/modal-store.ts";
 
 type Values = z.infer<typeof BoardSchema>;
 
-type Props = Pick<ComponentProps<typeof FormModal>, "modalRef"> & {
+type Props = {
     boardId?: string;
     defaultValues?: Values;
 };
 
-export default function BoardModal({modalRef, boardId, defaultValues}: Props): ReactNode {
+export default function BoardModal({ boardId, defaultValues}: Props): ReactNode {
     const createBoard =useKanbanStore((state) => state.createBoard)
     const editBoard =useKanbanStore((state) => state.editBoard)
     const removeBoard =useKanbanStore((state) => state.removeBoard)
@@ -34,6 +34,8 @@ export default function BoardModal({modalRef, boardId, defaultValues}: Props): R
         defaultValues: defaultValues ?? {color : 'blue'},
         resolver: zodResolver(BoardSchema)
     });
+
+    const closeModal = useModalStore(state => state.closeModal);
 
 
     const handleFormSubmit = (values : Values): void => {
@@ -44,7 +46,7 @@ export default function BoardModal({modalRef, boardId, defaultValues}: Props): R
             createBoard(values)
             toast.success("board created successfully.!");
         }
-        modalRef.current?.close();
+        closeModal()
     };
 
     const navigate = useNavigate();
@@ -55,7 +57,7 @@ export default function BoardModal({modalRef, boardId, defaultValues}: Props): R
         removeBoard(boardId)
         toast.success("board removed successfully.!");
 
-        modalRef.current?.close();
+       closeModal()
 
         navigate("/");
     }
