@@ -1,19 +1,21 @@
-import {type ReactNode, useRef} from "react";
+import {type ReactNode} from "react";
 
 import styles from "./HomePage.module.css";
 import Button from "@/components/Button/Button.tsx";
 import BoardCard from "@/components/boardCard/boardCard.tsx";
 import BoardModal from "@/modals/BoardModal/BoardModal.tsx";
 import {useKanbanStore} from "@/stores/kanban-store/kanban-store.ts";
+import {useModalStore} from "@/stores/modal-store.ts";
 
 
 export default function HomePage(): ReactNode {
     const boards = useKanbanStore((state) => state.boards);
 
-    const modalRef = useRef<HTMLDialogElement>(null);
+
+    const showModal = useModalStore((state) => state.showModal);
 
     const handleCreateButtonClick = (): void => {
-        modalRef.current?.showModal();
+        showModal(() => <BoardModal />)
     }
     return (
         <div className={styles["home-page"]}>
@@ -30,7 +32,6 @@ export default function HomePage(): ReactNode {
                     </li>
                 )}
             </ul>
-            <BoardModal modalRef={modalRef} />
         </div>
     )
 }

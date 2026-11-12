@@ -6,8 +6,10 @@ import Footer from "@/components/footer/Footer.tsx";
 
 import {Outlet} from "react-router";
 import SideBar from "@/components/SideBar/SideBar.tsx";
+import ModalContainer from "@/components/ModalContainer/ModalContainer.tsx";
 
 export default function RootLayout(): ReactNode {
+
     return (
             <div className={styles.RootLayout}>
                 <main>
@@ -15,6 +17,7 @@ export default function RootLayout(): ReactNode {
                 </main>
                 <SideBar />
                 <Footer/>
+                <ModalContainer />
             </div>
     )
 }

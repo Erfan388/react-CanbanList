@@ -1,4 +1,4 @@
-import {type ReactNode, useRef} from "react";
+import {type ReactNode} from "react";
 
 import styles from './BoardToolbar.module.css';
 import IconButton from "@/components/IconButton/IconButton.tsx";
@@ -7,6 +7,7 @@ import MingcuteEdit2Line from "@/components/icons/MingcuteEdit2Line.tsx";
 import ListModal from "@/modals/ListModal/ListModal.tsx";
 import BoardModal from "@/modals/BoardModal/BoardModal.tsx";
 import type {BoardType} from "@/types/board.ts";
+import {useModalStore} from "@/stores/modal-store.ts";
 
 type Props = {
     board : BoardType
@@ -14,15 +15,15 @@ type Props = {
 
 export default function BoardToolbar({board} : Props): ReactNode {
 
-    const ListmodalRef = useRef<HTMLDialogElement>(null);
-    const BoardmodalRef = useRef<HTMLDialogElement>(null);
+
+    const showModal = useModalStore(state => state.showModal);
 
     const handleCreateButtonListClick = (): void => {
-        ListmodalRef.current?.showModal();
+        showModal( () => <ListModal />)
     };
 
     const handleEditeButtonBoardClick = (): void => {
-        BoardmodalRef.current?.showModal();
+        showModal( () => <BoardModal boardId={board.id} />)
     };
 
     return <div className={styles['board-toolbar']}>
@@ -36,7 +37,5 @@ export default function BoardToolbar({board} : Props): ReactNode {
                 <MingcuteAddLine/>
             </IconButton>
         </div>
-        <ListModal modalRef={ListmodalRef}/>
-        <BoardModal boardId={board.id} modalRef={BoardmodalRef} />
     </div>;
 }

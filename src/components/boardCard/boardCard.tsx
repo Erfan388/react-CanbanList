@@ -1,4 +1,4 @@
-import {type ReactNode, useRef} from "react";
+import {type ReactNode} from "react";
 
 import styles from "./BoardCard.module.css";
 import clsx from "clsx";
@@ -7,6 +7,7 @@ import type {BoardType} from "@/types/board.ts";
 import MingcuteEdit2Line from "@/components/icons/MingcuteEdit2Line.tsx";
 import IconButton from "@/components/IconButton/IconButton.tsx";
 import BoardModal from "@/modals/BoardModal/BoardModal.tsx";
+import {useModalStore} from "@/stores/modal-store.ts";
 
 type BoardCardProps = {
     board: BoardType;
@@ -14,10 +15,12 @@ type BoardCardProps = {
 
 
 export default function BoardCard({board}: BoardCardProps): ReactNode {
-   const modalRef = useRef<HTMLDialogElement | null>(null);
+const showModal = useModalStore(state => state.showModal)
 
    const handleEditButtonClick = () => {
-       modalRef.current?.showModal();
+       showModal(() =>
+           <BoardModal boardId={board.id} defaultValues={board} />
+       )
    }
     return (
         <div className={clsx(styles["board-card"], board.color)}>
@@ -35,7 +38,6 @@ export default function BoardCard({board}: BoardCardProps): ReactNode {
                     </p>
                 </div>
             </div>
-            <BoardModal modalRef={modalRef} boardId={board.id} defaultValues={board} />
         </div>
     )
 }

@@ -64,7 +64,7 @@ export default function BoardModal({ boardId, defaultValues}: Props): ReactNode 
 
     return (
 // @ts-ignore
-        <FormModal  modalRef={modalRef} onClose={()=> reset()} heading={boardId !== undefined ? "Edit this Board" : "create a new board"}
+        <FormModal onClose={()=> reset()} heading={boardId !== undefined ? "Edit this Board" : "create a new board"}
                    onSubmit={handleSubmit(handleFormSubmit)}
                    onRemove={boardId !== undefined && handleRemoveButtonClick}>
             <TextInput  {...register('title')} label="Title" type="text" error={errors.title?.message}/>

@@ -19,7 +19,7 @@
 
         padding: var(--padding);
 
-        border: var(--border-width) solid var(--color-gray-5);
+        border: var(--border-width) solid var(--color-gray-200);
         border-radius: var(--border-radius-1);
 
         &:focus {

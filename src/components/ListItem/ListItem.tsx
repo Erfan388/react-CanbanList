@@ -1,4 +1,4 @@
-import {memo, type ReactNode, type MouseEvent, useRef} from "react";
+import {memo, type ReactNode, type MouseEvent} from "react";
 
 import {CSS} from "@dnd-kit/utilities";
 import styles from './ListItem.module.css';
@@ -9,6 +9,7 @@ import {useSortable} from "@dnd-kit/sortable";
 import clsx from "clsx";
 import MingcuteEdit2Line from "@/components/icons/MingcuteEdit2Line.tsx";
 import ListItemModal from "@/modals/ListItemModal/ListItemModal.tsx";
+import {useModalStore} from "@/stores/modal-store.ts";
 
 
 type Props = {
@@ -21,7 +22,7 @@ type Props = {
 
 const ListItem = memo
 (function ListItem({item, listIndex, itemIndex, Presentational,}: Props): ReactNode {
-    const modalRef = useRef<HTMLDialogElement>(null);
+const showModal = useModalStore(state => state.showModal);
 
     const {attributes, listeners, setNodeRef, transform, transition, isDragging, over} = useSortable({
         id: item.id,
@@ -34,7 +35,7 @@ const ListItem = memo
     const handleEditButtonClick = (event: MouseEvent<HTMLButtonElement>): void => {
         event.stopPropagation();
 
-        modalRef.current?.showModal();
+        showModal(() => <ListItemModal listIndex={listIndex} itemIndex={itemIndex} defaultValues={item}/>)
     }
 
     return (
@@ -51,7 +52,6 @@ const ListItem = memo
                     <MingcuteEdit2Line/>
                 </IconButton>
             </div>
-            <ListItemModal listIndex={listIndex} modalRef={modalRef} itemIndex={itemIndex} defaultValues={item}/>
         </>)
 })
 
