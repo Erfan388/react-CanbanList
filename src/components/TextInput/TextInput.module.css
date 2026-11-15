@@ -1,6 +1,10 @@
 .text-input {
   display: grid;
 
+  label{
+    padding-bottom: .5rem;
+  }
+
   input {
     background-color: var(--color-surface-3);
     color: var(--color-text);
