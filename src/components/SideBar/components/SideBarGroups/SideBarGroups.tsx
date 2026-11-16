@@ -1,4 +1,4 @@
-import {type ComponentProps, type ReactNode} from "react";
+ import {type ComponentProps, type ReactNode} from "react";
 
 import styles from './SideBarGroups.module.css';
 import SideBarItem from "@/components/SideBar/components/SideBarItem/SideBarItem.tsx";
