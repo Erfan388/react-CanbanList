@@ -8,8 +8,10 @@ import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {SignInSchema} from "@/schema/sign-in-schema.ts";
 import Button from "@/components/Button/Button.tsx";
-import type {ResponseDto} from "@/dto/response.dto.ts";
 import {toast} from "react-toastify";
+import {useNavigate} from "react-router";
+import {signInApi} from "@/api/auth/sign-in-api.ts";
+
 
 type Values = z.infer<typeof SignInSchema>;
 
@@ -19,30 +21,19 @@ export default function SignInForm(): ReactNode {
         resolver: zodResolver(SignInSchema)
     });
 
+    const navigate = useNavigate();
+
     const handleFormSubmit = async (values: Values) => {
-        try {
-            const API = await fetch("https://api.canban.ir/auth/sign-in", {
-                method: "POST",
-                "headers": {
-                    'content-type': 'application/json'
-                },
-                body: JSON.stringify(values),
-                credentials: "include"
-            });
 
-            const data = await API.json() as ResponseDto;
+        const data = await signInApi(values)
 
-            if ("error" in data) {
-                toast.error(data.message);
-                return;
-            }
-
-            toast.success(data.message);
-        } catch (error) {
-            console.log(error)
-
-            toast.error("error")
+        if ("error" in data) {
+            toast.error(data.message)
+            return;
         }
+
+        navigate("/")
+        toast.success(data.message);
     }
 
     return (

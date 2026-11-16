@@ -6,7 +6,7 @@ import clsx from "clsx";
 
 type Props = ComponentProps<'input'> & {
     label: string;
-    type: "text" | "date";
+    type: "text" | "date" | "password";
     error?: string | null;
     name?: string;
 }
