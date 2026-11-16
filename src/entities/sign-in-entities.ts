@@ -1,4 +1,4 @@
-export type signInEntities = {
+export type signEntities = {
     id: string;
     username: string,
     password: string,
