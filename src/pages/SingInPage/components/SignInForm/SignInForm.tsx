@@ -40,7 +40,7 @@ export default function SignInForm(): ReactNode {
         <form className={styles['sign-in-form']} onSubmit={handleSubmit(handleFormSubmit)}>
             <TextInput {...register('username')} label="username" type="text" error={errors.username?.message}/>
             <TextInput {...register('password')} label="Password" type="password" error={errors.password?.message}/>
-            <Button color="primary">Submit</Button>
+            <Button color="primary" className={styles.btn}>Sign In</Button>
         </form>
     )
 }

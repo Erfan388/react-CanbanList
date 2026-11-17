@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {UsernameSchema} from "@/schema/use-name-schema.ts";
+import {UsernameSchema} from "./username-schema.ts";
 import {PasswordSchema} from "@/schema/password-schema.ts";
 
 
