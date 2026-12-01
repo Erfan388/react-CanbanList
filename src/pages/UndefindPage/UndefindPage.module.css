@@ -1,14 +1,20 @@
-.undefind-page {
-  margin-inline: auto;
-  margin-top: 100px;
+.undefined-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
-  .title {
-    color: red;
-  }
+    margin-top: 20rem;
+    .title {
+        color: var(--color-rose-400);
 
-  .link {
-    color: blue;
-    font-weight: bolder;
-    font-size: large;
-  }
+        font-size: 3rem;
+        font-weight: lighter;
+    }
+
+    .link {
+        font-weight: bolder;
+        font-size: large;
+
+        text-decoration: none;
+    }
 }

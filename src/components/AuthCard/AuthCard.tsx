@@ -2,6 +2,7 @@ import type {PropsWithChildren, ReactNode} from "react";
 
 import styles from './AuthCard.module.css';
 import {Link} from "react-router";
+
 import RandomButton from "@/components/RandomButton/RandomButton.tsx";
 
 type props = PropsWithChildren <{

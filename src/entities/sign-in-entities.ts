@@ -5,3 +5,5 @@ export type signEntities = {
     email: string | null,
     picture: string | null,
 }
+
+export type safeUser = Omit<signEntities, "password">

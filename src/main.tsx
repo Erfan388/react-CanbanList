@@ -11,16 +11,17 @@ import "./syles/color.css";
 import "./syles/shapes.css";
 import "./syles/shadow.css";
 import "./syles/typography.css"
-import {ErrorBoundary} from "react-error-boundary";
 import Toast from "@/components/Toast/Toast.tsx";
+import ErrorPage from "./components/ErrorPage/ErrorPage.tsx";
+import {ErrorBoundary} from "react-error-boundary";
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
-        <ErrorBoundary fallback={<div>there is a sheety problem</div>}>
+        <ErrorBoundary fallback={<ErrorPage/>}>
             <BrowserRouter>
                 <App/>
                 <Toast />
             </BrowserRouter>,
         </ErrorBoundary>
     </StrictMode>
-);
+)

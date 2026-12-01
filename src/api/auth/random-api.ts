@@ -4,7 +4,7 @@ import type {signEntities} from "@/entities/sign-in-entities.ts";
 
 type randomUser = Pick<signEntities, "username" | "password">;
 
-export async function RandomApi(): Promise<ResponseDto<randomUserRa>> {
+export async function RandomApi(): Promise<ResponseDto<randomUser>> {
     return getFetch("/auth/random", {
         method: "POST",
     }) ;
