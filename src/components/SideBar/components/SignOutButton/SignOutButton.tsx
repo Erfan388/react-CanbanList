@@ -26,7 +26,7 @@ export default function SignOutButton(): ReactNode {
     return <SideBarItem
         id="sign out"
         title="Sign Out"
-        color="gray"
+        color="red"
         icon={<ExitIcon height="30px"/>}
         onClick={handleSignOutButton}
     />

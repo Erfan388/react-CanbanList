@@ -9,6 +9,7 @@ import {useSideBarStore} from "@/stores/sideBar-store.ts";
 type Props = {
     id: string;
     href?: string;
+    ignoreActiveState?: boolean;
     title: ReactNode;
     color: BoardColor
     icon: ReactNode;
@@ -16,7 +17,7 @@ type Props = {
 }
 
 
-export default function SideBarItem({href, title, color, icon, onClick}: Props): ReactNode {
+export default function SideBarItem({href, ignoreActiveState = false, title, color, icon, onClick}: Props): ReactNode {
     const isCollapsed = useSideBarStore(state => state.isCollapsed)
 
     const className = clsx(styles['sidebar-item'], color, isCollapsed && styles.Collapsed);
@@ -37,7 +38,7 @@ export default function SideBarItem({href, title, color, icon, onClick}: Props):
     return (
         <NavLink to={href}
                  className={({isActive}) =>
-                     clsx(className, isActive && styles.active)
+                     clsx(className, isActive && !ignoreActiveState && styles.active)
                  }>
             {children}
         </NavLink>

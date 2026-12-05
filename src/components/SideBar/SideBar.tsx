@@ -9,6 +9,7 @@ import EmojiRightwardsArrowIcon from '@iconify-react/arcticons/emoji-rightwards-
 import {useSideBarStore} from "@/stores/sideBar-store.ts";
 import Logo from "@/components/Logo/Logo.tsx";
 import SignOutButton from "@/components/SideBar/components/SignOutButton/SignOutButton.tsx";
+import UserBadge from "@/components/UserBadge/UserBadge.tsx";
 
 export default function SideBar(): ReactNode {
     const isCollapsed = useSideBarStore(state => state.isCollapsed);
@@ -31,6 +32,7 @@ export default function SideBar(): ReactNode {
             </nav>
 
             <div className={styles.footer}>
+                <UserBadge />
                 <SignOutButton/>
             </div>
         </aside>
