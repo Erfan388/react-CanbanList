@@ -28,8 +28,17 @@ export default function SignedInOnlyGuard(): ReactNode {
                 </>
             )
         }
-
-        toast.error(response.message, {toastId: "verify-api-error"});
+        useEffect(() => {
+            if (
+                response &&
+                "error" in response &&
+                response.error !== "Unauthorized"
+            ) {
+                toast.error(response.message, {
+                    toastId: "verify-api-error"
+                });
+            }
+        }, [response]);
 
         return <div>{response.message}</div>
     }

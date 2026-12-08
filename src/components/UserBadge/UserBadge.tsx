@@ -18,13 +18,20 @@ export default function UserBadge(): ReactNode {
         })
     }, [])
 
+    useEffect(() => {
+        if (response && "error" in response) {
+            toast.error(response.message, {
+                toastId: "get-user-api-error"
+            });
+        }
+    }, [response]);
+
     if (response === null) return <Loading children={"Loading..."}/>;
 
     if ("error" in response) {
-        toast.error(response.message, {toastId: "get-user-api-error"});
-
         return <div>{response.message}</div>
     }
+
 
     return <SideBarItem
         ignoreActiveState

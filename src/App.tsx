@@ -14,6 +14,7 @@ import SignedInOnlyGuard from "@/gaurds/SignedInOnlyGaurd.tsx";
 import GuestOnlyGuard from "@/gaurds/GuestOnlyGaurd.tsx";
 
 import UndefindPage from "@/pages/UndefindPage/UndefindPage.tsx";
+import SettingsPage from "@/pages/SettingsPage/SettingsPage.tsx";
 
 
 import("./components/boardCard/boardCard.tsx");
@@ -31,6 +32,7 @@ export default function App(): ReactNode {
                 <Route element={<SignedInOnlyGuard/>}>
                     <Route index element={<HomePage/>}/>
                     <Route path="board/:boardId" element={<BoardPage/>}/>
+                    <Route path="setting" element={<SettingsPage />}/>
                 </Route>
                 <Route path="*" element={<UndefindPage/>}/>
             </Route>

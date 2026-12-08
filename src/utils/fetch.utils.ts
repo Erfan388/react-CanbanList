@@ -1,4 +1,5 @@
-import type { ResponseDto } from "@/dto/response.dto.ts";
+import type {ResponseDto} from "@/dto/response.dto.ts";
+
 import.meta.env.BASE_URL
 
 export async function getFetch<TResult = void>(
@@ -19,16 +20,23 @@ export async function getFetch<TResult = void>(
 }
 
 function prepareUrl(url: string): string {
-    return `${import.meta.env.VITE_API_BASE_URL}${url}`;
+    const finalUrl = `${import.meta.env.VITE_API_BASE_URL}${url}`;
+
+    console.log("API URL:", finalUrl);
+
+    return finalUrl;
 }
 
 function prepareInit(init?: RequestInit): RequestInit {
+    const headers = new Headers(init?.headers);
+
+    if (!(init?.body instanceof FormData)) {
+        headers.set("content-type", "application/json");
+    }
+
     return {
         credentials: "include",
         ...init,
-        headers: {
-            "Content-Type": "application/json",
-            ...init?.headers,
-        },
+        headers
     };
 }
