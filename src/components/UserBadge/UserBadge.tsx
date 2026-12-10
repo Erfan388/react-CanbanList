@@ -34,7 +34,7 @@ export default function UserBadge(): ReactNode {
         id="user-badge"
         title={response.result.username}
         color='gray'
-        icon={<Avater picture={response.result.picture} username={response.result.username}/>}
+        icon={<Avater picture={response.result.picture} username={response.result.username} size={24}/>}
         href="/setting"
     />
 

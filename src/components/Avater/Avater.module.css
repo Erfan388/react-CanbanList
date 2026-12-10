@@ -1,6 +1,4 @@
 .avater {
-    block-size: 3rem;
-    inline-size: 3rem;
     object-fit: cover;
 
     border-radius: 999rem;
