@@ -4,10 +4,11 @@ import type {safeUser} from "@/entities/sign-in-entities.ts";
 import {z} from "zod";
 import {IdentitySettingsSchema} from "@/schema/identity-settings-schema.ts";
 import {ChangePasswordSchema} from "@/schema/change-password-schema.ts";
+import type {PictureSettingsSchema} from "@/schema/picture-settings-schema.ts";
 
-export type UpdateUserRequestDto = z.infer<typeof IdentitySettingsSchema> | z.infer<typeof ChangePasswordSchema>
+export type UpdateUserRequestDto = z.infer<typeof IdentitySettingsSchema> | z.infer<typeof ChangePasswordSchema>| z.infer<typeof PictureSettingsSchema>
 
-export async function updateUserApi(dto: UpdateUserRequestDto): Promise<ResponseDto> {
+export async function updateUserApi(dto: UpdateUserRequestDto): Promise<ResponseDto<safeUser>> {
     return getFetch<safeUser>("/user", {
         method: "PATCH",
         body: generateFormData(dto)

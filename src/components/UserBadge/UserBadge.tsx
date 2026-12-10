@@ -1,22 +1,18 @@
-import {type ReactNode, useEffect, useState} from "react";
+import {type ReactNode, useEffect} from "react";
 
-import type {ResponseDto} from "@/dto/response.dto.ts";
-import type {safeUser} from "@/entities/sign-in-entities.ts";
-import Loading from "@/components/Loading/Loading.tsx";
 import {toast} from "react-toastify";
-import {getUserApi} from "@/api/user/get-user-api.ts";
+import {useUserStore} from "@/stores/user-store.ts";
+import Loading from "@/components/Loading/Loading.tsx";
 import SideBarItem from "@/components/SideBar/components/SideBarItem/SideBarItem.tsx";
 import Avater from "@/components/Avater/Avater.tsx";
 
 export default function UserBadge(): ReactNode {
 
-    const [response, setResponse] = useState<ResponseDto<safeUser> | null>(null)
+    const {response, isLoading, loadUser} = useUserStore();
 
     useEffect(() => {
-        getUserApi().then((response) => {
-            setResponse(response)
-        })
-    }, [])
+        void loadUser();
+    }, [loadUser]);
 
     useEffect(() => {
         if (response && "error" in response) {
@@ -26,7 +22,7 @@ export default function UserBadge(): ReactNode {
         }
     }, [response]);
 
-    if (response === null) return <Loading children={"Loading..."}/>;
+    if (response === null || isLoading) return <Loading children={"Loading..."}/>;
 
     if ("error" in response) {
         return <div>{response.message}</div>

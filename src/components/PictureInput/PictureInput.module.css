@@ -1,0 +1,61 @@
+.picture-input {
+
+    .input-box {
+        background-color: var(--color-surface-3);
+        color: var(--color-text);
+
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 1rem;
+
+        padding: 0.5rem;
+
+        border: 1px solid var(--color-gray-200);
+        border-radius: var(--border-radius-1);
+
+        input {
+            display: none;
+        }
+
+        .text {
+            display: grid;
+            align-items: center;
+
+            label {
+                font-size: var(--fz-500);
+                font-weight: 700;
+
+                cursor: pointer;
+            }
+
+            .hint {
+                color: var(--color-text-secondary);
+
+                font: var(--fz-300);
+            }
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+
+            button {
+                inline-size: auto;
+            }
+        }
+    }
+
+    .error {
+        color: var(--color-danger);
+        padding-top: 0.2rem;
+        font-size: 14px;
+    }
+
+    &.error {
+        .input-box {
+            border-color: var(--color-danger);
+        }
+    }
+}

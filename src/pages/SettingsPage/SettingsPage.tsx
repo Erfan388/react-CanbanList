@@ -1,25 +1,23 @@
-import {type ReactNode, useEffect, useState} from "react";
+import {type ReactNode, useEffect} from "react";
 import styles from "./SettingsPage.module.css";
 
-import type {ResponseDto} from "@/dto/response.dto.ts";
-import type {safeUser} from "@/entities/sign-in-entities.ts";
 import {getUserApi} from "@/api/user/get-user-api.ts";
 import Loading from "@/components/Loading/Loading.tsx";
 import {toast} from "react-toastify";
 import IdentitySettingsForm from "@/pages/SettingsPage/components/IdentitySettingsForm/IdentitySettingsForm.tsx";
 import ChangePasswordForm from "@/pages/SettingsPage/components/ChangePasswordForm/ChangePasswordForm.tsx";
+import PictureSettingsForm from "@/pages/SettingsPage/components/PictureSettingsForm/PictureSettingsForm.tsx";
+import {useUserStore} from "@/stores/user-store.ts";
 
 export default function SettingsPage(): ReactNode {
 
-    const [response, setResponse] = useState<ResponseDto<safeUser> | null>(null)
+    const {response, isLoading, loadUser, setUserResponse} = useUserStore();
 
     useEffect(() => {
-        getUserApi().then((response) => {
-            setResponse(response)
-        })
-    }, [])
+        void loadUser();
+    }, [loadUser]);
 
-    if (response === null) return <Loading children={"Loading..."}/>;
+    if (response === null || isLoading) return <Loading children={"Loading..."}/>;
 
     if ("error" in response) {
         toast.error(response.message, {toastId: "get-user-api-error"});
@@ -32,14 +30,15 @@ export default function SettingsPage(): ReactNode {
         if ('error' in UpdateResponse) {
             toast.error(UpdateResponse.message);
         } else {
-            setResponse(UpdateResponse)
+            setUserResponse(UpdateResponse)
         }
     }
 
     return (
         <div className={styles["setting-page"]}>
             <section>
-                <h2>Identity Settings</h2>
+                <h2>User Settings</h2>
+                <PictureSettingsForm savedPicture={response.result.picture} username={response.result.username} onSubmit={reloadResponse}/>
                 <IdentitySettingsForm
                     defaultValues={{username: response.result.username, email: response.result.email ?? ""}}
                     onSubmit={reloadResponse}/>
@@ -51,5 +50,3 @@ export default function SettingsPage(): ReactNode {
         </div>
     );
 }
-
-

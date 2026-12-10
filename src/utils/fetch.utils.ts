@@ -8,6 +8,23 @@ export async function getFetch<TResult = void>(
 ): Promise<ResponseDto<TResult>> {
     try {
         const response = await fetch(prepareUrl(url), prepareInit(init));
+
+        if (response.status === 413) {
+            return {
+                message: "The file is too large to upload. Please choose a smaller file.",
+                error: "Payload Too Large",
+            };
+        }
+
+        const contentType = response.headers.get("content-type") ?? "";
+
+        if (!contentType.includes("application/json")) {
+            return {
+                message: `Request failed with status ${response.status}. Please try again later.`,
+                error: `HTTP ${response.status}`,
+            };
+        }
+
         const data = await response.json();
         return data as ResponseDto<TResult>;
     } catch (error) {
