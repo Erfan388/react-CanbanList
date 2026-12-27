@@ -1,6 +1,6 @@
 import {type ReactNode} from "react";
 
-import styles from "./BoardCard.module.css";
+import styles from "@/components/boardCard/boardCard.module.css"
 import clsx from "clsx";
 import {Link} from "react-router"
 import type {BoardType} from "@/types/board.ts";
