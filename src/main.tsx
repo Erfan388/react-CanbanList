@@ -21,7 +21,7 @@ createRoot(document.getElementById("root")!).render(
             <BrowserRouter>
                 <App/>
                 <Toast />
-            </BrowserRouter>,
+            </BrowserRouter>
         </ErrorBoundary>
     </StrictMode>
 )
